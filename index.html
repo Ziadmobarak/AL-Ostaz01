@@ -10,16 +10,16 @@
 <style>
   :root{
     --gold:#ffd700;
-    --pink:#ff5d8f;
-    --purple:#a06cd5;
-    --teal:#2ec4b6;
+    --pink:#c62828;
+    --purple:#8f171d;
+    --teal:#b8860b;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     font-family:'Cairo',system-ui,-apple-system,sans-serif;
-    background:#0b0016;
+    background:#080808;
     color:#fff;
     overflow-x:hidden;
     direction:rtl;
@@ -29,7 +29,7 @@
   /* ============ الخلفية ============ */
   .bg-layer{
     position:fixed; inset:0; z-index:-3;
-    background:linear-gradient(-45deg,#1b0033,#3d0a52,#6a1b9a,#0d3b66,#1b0033);
+    background:linear-gradient(-45deg,#050505,#160707,#39090e,#170909,#050505);
     background-size:400% 400%;
     animation:bgShift 20s ease infinite;
   }
@@ -80,7 +80,7 @@
     position:fixed; inset:0; z-index:100;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:26px; padding:26px; text-align:center;
-    background:radial-gradient(circle at 50% 40%, #35094f 0%, #0b0016 72%);
+    background:radial-gradient(circle at 50% 40%, #26080b 0%, #050505 72%);
     transition:opacity .9s ease, visibility .9s;
   }
   #intro.hide{opacity:0;visibility:hidden;pointer-events:none;}
@@ -97,18 +97,18 @@
   .intro-title{
     font-family:'Lalezar','Cairo',sans-serif;
     font-size:clamp(24px,6.5vw,40px);
-    background:linear-gradient(180deg,#fffbe6,#ffd700 45%,#ff5d8f);
+    background:linear-gradient(180deg,#fffbe6,#ffd700 45%,#c62828);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 22px rgba(255,183,3,.6));
   }
-  .intro-sub{color:#d9c7f0;font-size:clamp(14px,3.6vw,17px);opacity:.9;}
+  .intro-sub{color:#e7d6b0;font-size:clamp(14px,3.6vw,17px);opacity:.9;}
 
   .btn-start{
     font-family:'Cairo',sans-serif;
     font-size:clamp(17px,4.3vw,22px); font-weight:900;
     padding:17px 46px; border:none; border-radius:60px; cursor:pointer;
     color:#3a0020;
-    background:linear-gradient(135deg,#ffd700,#ffb703,#ff5d8f);
+    background:linear-gradient(135deg,#ffd700,#ffb703,#c62828);
     background-size:200% 200%;
     box-shadow:0 14px 44px rgba(255,183,3,.5), inset 0 -3px 0 rgba(0,0,0,.18);
     animation:btnPulse 2.2s ease-in-out infinite;
@@ -162,7 +162,7 @@
   }
   .word-inner{
     display:inline-block;
-    background:linear-gradient(100deg,#fffbe6 0%,#ffd700 18%,#ff9f1c 34%,#ff5d8f 50%,#a06cd5 66%,#2ec4b6 82%,#ffd700 100%);
+    background:linear-gradient(100deg,#fffbe6 0%,#ffd700 18%,#d4a017 34%,#c62828 50%,#8f171d 66%,#b8860b 82%,#ffd700 100%);
     background-size:260% auto;
     -webkit-background-clip:text; background-clip:text; color:transparent;
     animation:floatWord 3.6s ease-in-out infinite, shimmer 6s linear infinite;
@@ -180,7 +180,7 @@
   }
   .frame{
     width:clamp(148px,39vw,228px);
-    background:linear-gradient(160deg,#ffffff,#f3e9ff);
+    background:linear-gradient(160deg,#e9dfc8,#bda875);
     padding:11px 11px 46px;
     border-radius:11px;
     position:relative; cursor:pointer;
@@ -202,7 +202,7 @@
   .ph{
     width:100%; aspect-ratio:1/1; border-radius:6px; overflow:hidden;
     position:relative;
-    background:linear-gradient(135deg,#3d0a52,#0d3b66);
+    background:linear-gradient(135deg,#3a090d,#21090b);
   }
   .ph-hint{
     position:absolute; inset:0;
@@ -222,7 +222,40 @@
     position:absolute; bottom:13px; left:0; right:0;
     text-align:center;
     font-size:13px; font-weight:900; letter-spacing:.6px;
-    color:#5a3b6e;
+    color:#5c1717;
+  }
+
+  /* ============ عارض الصور ============ */
+  .photo-viewer{
+    position:fixed; inset:0; z-index:150; display:flex; align-items:center;
+    justify-content:center; gap:14px; padding:24px;
+    background:rgba(0,0,0,.91); backdrop-filter:blur(14px);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .35s ease, visibility .35s ease;
+  }
+  .photo-viewer.open{opacity:1;visibility:visible;pointer-events:auto;}
+  .viewer-card{
+    width:min( min(78vw, 560px), 78vh); max-height:82vh;
+    padding:12px 12px 22px; border:1px solid rgba(212,160,23,.65);
+    border-radius:16px; background:linear-gradient(145deg,#20130c,#090909);
+    box-shadow:0 0 55px rgba(184,134,11,.22),0 25px 80px #000;
+    transform:scale(.88) translateY(18px); transition:transform .35s ease;
+    text-align:center;
+  }
+  .photo-viewer.open .viewer-card{transform:scale(1) translateY(0);}
+  .viewer-card img{display:block;max-width:100%;max-height:68vh;object-fit:contain;margin:auto;border-radius:9px;}
+  .viewer-card figcaption{padding-top:12px;color:#e2bd62;font-weight:900;}
+  .viewer-close,.viewer-prev,.viewer-next{
+    border:1px solid rgba(212,160,23,.55);background:rgba(20,12,8,.8);
+    color:#f2d27b;border-radius:50%;width:46px;height:46px;font-size:30px;
+    cursor:pointer;display:grid;place-items:center;flex:none;
+  }
+  .viewer-close{position:absolute;top:20px;right:20px;font-size:34px;}
+  @media(max-width:520px){
+    .photo-viewer{gap:7px;padding:12px;}
+    .viewer-card{width:calc(100vw - 112px);padding:8px 8px 16px;}
+    .viewer-card img{max-height:70vh;}
+    .viewer-prev,.viewer-next{width:36px;height:36px;font-size:25px;}
   }
 
   /* ============ الكيكة ============ */
@@ -257,14 +290,14 @@
   .candle{
     position:absolute; bottom:170px; width:10px; height:38px;
     border-radius:5px;
-    background:repeating-linear-gradient(45deg,#fff 0 6px,#ff5d8f 6px 12px);
+    background:repeating-linear-gradient(45deg,#fff 0 6px,#c62828 6px 12px);
     box-shadow:0 0 10px rgba(255,255,255,.45);
   }
   .flame{
     position:absolute; top:-22px; left:50%;
     width:15px; height:24px;
     border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
-    background:radial-gradient(circle at 50% 72%, #ffffff 0%, #ffe08a 30%, #ff9f1c 62%, #ff5d8f 100%);
+    background:radial-gradient(circle at 50% 72%, #f2e7cf 0%, #ffe08a 30%, #d4a017 62%, #c62828 100%);
     filter:blur(.4px) drop-shadow(0 0 16px #ffb703);
     transform-origin:bottom center;
     animation:flicker .34s ease-in-out infinite alternate;
@@ -285,14 +318,14 @@
     text-align:center;
     line-height:2.1;
     font-size:clamp(15px,3.7vw,18px);
-    color:#f3ebff;
+    color:#f3ead8;
     box-shadow:0 22px 66px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22);
   }
   .card h3{
     font-family:'Lalezar','Cairo',sans-serif;
     font-size:clamp(22px,5.6vw,32px);
     margin-bottom:14px;
-    background:linear-gradient(90deg,#ffd700,#ff5d8f,#2ec4b6,#ffd700);
+    background:linear-gradient(90deg,#ffd700,#b8860b,#c62828,#ffd700);
     background-size:300% auto;
     -webkit-background-clip:text;background-clip:text;color:transparent;
     animation:shimmer 5s linear infinite;
@@ -300,7 +333,7 @@
   .card .emoji-line{font-size:26px;letter-spacing:8px;margin-top:16px;}
 
   .footer{
-    font-size:13px; color:#b9a6d6; opacity:.85; text-align:center;
+    font-size:13px; color:#bca77c; opacity:.85; text-align:center;
   }
 
   /* ============ زر الصوت ============ */
@@ -345,6 +378,7 @@
 
 <!-- زر الصوت -->
 <button id="musicBtn" title="تشغيل / إيقاف الأغنية">🎵</button>
+<audio id="birthdayAudio" preload="auto" loop playsinline><source src="./birthday-song.mp3" type="audio/mpeg"></audio>
 
 <!-- شاشة البداية -->
 <div id="intro">
@@ -373,41 +407,48 @@
 
     <div class="frame" style="--r:-5deg; animation-delay:.35s">
       <div class="ph">
-        <span class="ph-hint"><span>📷</span>اضغط لإضافة صورة</span>
+        <span class="ph-hint"><span>🖼️</span>اضغط لعرض الصورة</span>
         <img src="photos/1.jpg" alt="عبدالرحمن" onerror="this.classList.add('dead')">
       </div>
       <span class="cap">عبدالرحمن 💫</span>
-      <input type="file" accept="image/*" hidden>
     </div>
 
     <div class="frame" style="--r:4deg; animation-delay:.5s">
       <div class="ph">
-        <span class="ph-hint"><span>📷</span>اضغط لإضافة صورة</span>
+        <span class="ph-hint"><span>🖼️</span>اضغط لعرض الصورة</span>
         <img src="photos/2.jpg" alt="عبدالرحمن" onerror="this.classList.add('dead')">
       </div>
       <span class="cap">أحلى الذكريات 💛</span>
-      <input type="file" accept="image/*" hidden>
     </div>
 
     <div class="frame" style="--r:-3deg; animation-delay:.65s">
       <div class="ph">
-        <span class="ph-hint"><span>📷</span>اضغط لإضافة صورة</span>
+        <span class="ph-hint"><span>🖼️</span>اضغط لعرض الصورة</span>
         <img src="photos/3.jpg" alt="عبدالرحمن" onerror="this.classList.add('dead')">
       </div>
       <span class="cap">دايمًا مبتسم 😄</span>
-      <input type="file" accept="image/*" hidden>
     </div>
 
     <div class="frame" style="--r:5deg; animation-delay:.8s">
       <div class="ph">
-        <span class="ph-hint"><span>📷</span>اضغط لإضافة صورة</span>
+        <span class="ph-hint"><span>🖼️</span>اضغط لعرض الصورة</span>
         <img src="photos/4.jpg" alt="عبدالرحمن" onerror="this.classList.add('dead')">
       </div>
       <span class="cap">الأغلى ❤️</span>
-      <input type="file" accept="image/*" hidden>
     </div>
 
   </section>
+
+  <!-- عارض الصور -->
+  <div id="photoViewer" class="photo-viewer" aria-hidden="true">
+    <button class="viewer-close" type="button" aria-label="إغلاق">×</button>
+    <button class="viewer-prev" type="button" aria-label="الصورة السابقة">‹</button>
+    <figure class="viewer-card">
+      <img id="viewerImage" src="" alt="صورة من الذكريات">
+      <figcaption id="viewerCaption"></figcaption>
+    </figure>
+    <button class="viewer-next" type="button" aria-label="الصورة التالية">›</button>
+  </div>
 
   <!-- الكيكة -->
   <div class="cake-stage reveal" style="animation-delay:1s">
@@ -426,7 +467,7 @@
   <section class="card reveal" style="animation-delay:1.2s">
     <h3>سنة حلوة يا جميل 🎈</h3>
     <p>
-      كل عام وأنت بخير يا <strong>حجوج</strong>،
+      كل عام وأنت بخير يا <strong>عبدالرحمن</strong>،
       ربنا يسعدك ويبارك في عمرك، ويجعل أيامك كلها فرح ونجاح ورضا.
       تكون سنة حلوة عليك زي ضحكتك، ومليانة لحظات تستاهلها وزيادة.
       عقبال ١٠٠ سنة وأنت في أحسن حال يا رب 💛
@@ -446,12 +487,12 @@
    ============================================================ */
 (function makeBalloons(){
   const box = document.getElementById('balloons');
-  const colors = ['#ff5d8f','#ffd700','#2ec4b6','#a06cd5','#ff9f1c','#4cc9f0','#ff6b6b'];
+  const colors = ['#c62828','#ffd700','#b8860b','#8f171d','#d4a017','#a87918','#a91d24'];
   for(let i=0;i<14;i++){
     const b = document.createElement('div');
     b.className = 'balloon';
     const c = colors[i % colors.length];
-    b.style.background = `radial-gradient(circle at 32% 28%, #ffffff88, ${c} 55%, ${c})`;
+    b.style.background = `radial-gradient(circle at 32% 28%, #f2e7cf88, ${c} 55%, ${c})`;
     b.style.color = c;
     b.style.left = (3 + Math.random()*94) + '%';
     b.style.animationDuration = (11 + Math.random()*11) + 's';
@@ -478,7 +519,7 @@ function resize(){
 resize();
 window.addEventListener('resize', resize);
 
-const COLORS = ['#ffd700','#ff5d8f','#2ec4b6','#a06cd5','#ff9f1c','#4cc9f0','#ffffff','#ffb703','#ff6b6b'];
+const COLORS = ['#ffd700','#c62828','#b8860b','#8f171d','#d4a017','#a87918','#f2e7cf','#ffb703','#a91d24'];
 const parts = [];
 
 function makeParticle(o){
@@ -590,117 +631,42 @@ window.addEventListener('pointerdown', (e)=>{
 });
 
 /* ============================================================
-   3) الموسيقى — لحن «سنة حلوة يا جميل» بـ Web Audio
+   3) أغنية عيد الميلاد الأصلية المرفقة
    ============================================================ */
-let actx = null, master = null;
-let playing = false, melodyCursor = 0, schedTimer = null;
+const birthdayAudio = document.getElementById('birthdayAudio');
+let playing = false;
 
-const NOTES = {
-  F3:174.61, G3:196.00, A3:220.00, B3:246.94,
-  C4:261.63, D4:293.66, E4:329.63, F4:349.23,
-  G4:392.00, A4:440.00, B4:493.88,
-  C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99
-};
-
-const TEMPO = 1.15;  // إبطاء بسيط للإيقاع
-
-/* اللحن (Happy Birthday / سنة حلوة يا جميل) */
-const MELODY = [
-  ['G4',0.25],['G4',0.25],['A4',0.5],['G4',0.5],['C5',0.5],['B4',1.0],
-  ['G4',0.25],['G4',0.25],['A4',0.5],['G4',0.5],['D5',0.5],['C5',1.0],
-  ['G4',0.25],['G4',0.25],['G5',0.5],['E5',0.5],['C5',0.5],['B4',0.5],['A4',1.0],
-  ['F5',0.25],['F5',0.25],['E5',0.5],['C5',0.5],['D5',0.5],['C5',1.0]
-];
-
-/* باص ناعم تحت اللحن */
-const PAD = [
-  ['C4',3.0],
-  ['G3',3.0],
-  ['G3',1.5],['C4',2.0],
-  ['F3',1.5],['C4',1.5]
-];
-
-function tone(freq, start, dur, vol, type){
-  const o = actx.createOscillator();
-  const g = actx.createGain();
-  o.type = type || 'sine';
-  o.frequency.setValueAtTime(freq, start);
-  g.gain.setValueAtTime(0.0001, start);
-  g.gain.exponentialRampToValueAtTime(vol, start + 0.025);
-  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-  o.connect(g); g.connect(master);
-  o.start(start); o.stop(start + dur + 0.06);
-}
-
-function melodyNote(freq, start, dur){
-  tone(freq, start, dur * 0.94, 0.26, 'triangle');
-  tone(freq, start, dur * 0.94, 0.10, 'sine');
-  tone(freq * 2, start, dur * 0.5, 0.035, 'sine');
-}
-
-function padNote(freq, start, dur){
-  tone(freq, start, dur, 0.055, 'sine');
-  tone(freq * 2, start, dur, 0.018, 'sine');
-}
-
-function scheduleMelody(startAt){
-  let t = startAt;
-  for(const [n,d] of MELODY){
-    melodyNote(NOTES[n], t, d * TEMPO);
-    t += d * TEMPO;
-  }
-  let pt = startAt;
-  for(const [n,d] of PAD){
-    padNote(NOTES[n], pt, d * TEMPO);
-    pt += d * TEMPO;
-  }
-  return t;
-}
-
-function pump(){
-  if(!actx || !playing) return;
-  while(melodyCursor < actx.currentTime + 4){
-    melodyCursor = scheduleMelody(melodyCursor) + 1.6;
+async function startAudio(){
+  try{
+    // تأكد من تحميل ملف الأغنية من نفس مجلد index.html
+    if (birthdayAudio.readyState === 0) birthdayAudio.load();
+    await birthdayAudio.play();
+    playing = true;
+    musicBtn.classList.add('on');
+    musicBtn.textContent = '🎵';
+    musicBtn.title = 'الأغنية تعمل — اضغط للإيقاف';
+  }catch(error){
+    playing = false;
+    musicBtn.classList.remove('on');
+    musicBtn.textContent = '▶️';
+    musicBtn.title = 'اضغط هنا لتشغيل الأغنية';
+    console.warn('تعذر تشغيل الأغنية. تأكد من رفع birthday-song.mp3 بجوار index.html', error);
   }
 }
 
-function startAudio(){
-  if(!actx){
-    const AC = window.AudioContext || window.webkitAudioContext;
-    actx = new AC();
-    master = actx.createGain();
-    master.gain.value = 0.95;
-    master.connect(actx.destination);
-  }
-  actx.resume();
-  master.gain.cancelScheduledValues(actx.currentTime);
-  master.gain.setTargetAtTime(0.95, actx.currentTime, 0.15);
-
-  playing = true;
-  melodyCursor = actx.currentTime + 0.3;
-  clearInterval(schedTimer);
-  schedTimer = setInterval(pump, 700);
-  pump();
-
-  musicBtn.classList.add('on');
-  musicBtn.textContent = '🎵';
-}
 
 function stopAudio(){
+  birthdayAudio.pause();
   playing = false;
-  clearInterval(schedTimer);
-  if(actx && master){
-    master.gain.cancelScheduledValues(actx.currentTime);
-    master.gain.setTargetAtTime(0.0001, actx.currentTime, 0.12);
-  }
   musicBtn.classList.remove('on');
-  musicBtn.textContent = '🔇';
+  musicBtn.textContent = '▶️';
+  musicBtn.title = 'اضغط هنا لتشغيل الأغنية';
 }
 
 const musicBtn = document.getElementById('musicBtn');
 musicBtn.addEventListener('click', (e)=>{
   e.stopPropagation();
-  if(!actx || !playing) startAudio();
+  if(birthdayAudio.paused) startAudio();
   else stopAudio();
 });
 
@@ -714,7 +680,7 @@ startBtn.addEventListener('click', ()=>{
   intro.classList.add('hide');
   document.body.classList.add('go');
 
-  // تشغيل الأغنية
+  // تشغيل أغنية وليد توفيق المرفقة
   startAudio();
 
   // انفجارات ترحيبية
@@ -731,27 +697,49 @@ startBtn.addEventListener('click', ()=>{
 });
 
 /* ============================================================
-   5) رفع الصور من الجهاز (معاينة فورية)
+   5) فتح الصور داخل عارض أنيق — بدون رفع أو استبدال
    ============================================================ */
-document.querySelectorAll('.frame').forEach(frame=>{
-  const input = frame.querySelector('input[type=file]');
-  const img   = frame.querySelector('img');
+const frames = Array.from(document.querySelectorAll('.frame'));
+const photoViewer = document.getElementById('photoViewer');
+const viewerImage = document.getElementById('viewerImage');
+const viewerCaption = document.getElementById('viewerCaption');
+let activePhoto = 0;
 
-  frame.addEventListener('click', ()=> input.click());
-
-  input.addEventListener('change', (e)=>{
-    const file = e.target.files && e.target.files[0];
-    if(!file) return;
-    const url = URL.createObjectURL(file);
-    img.classList.remove('dead');
-    img.src = url;
-    burst(
-      frame.getBoundingClientRect().left + frame.offsetWidth/2,
-      frame.getBoundingClientRect().top + frame.offsetHeight/2,
-      18, 5, 4, 9
-    );
-  });
+function showPhoto(index){
+  activePhoto = (index + frames.length) % frames.length;
+  const frame = frames[activePhoto];
+  const img = frame.querySelector('img');
+  viewerImage.src = img.src;
+  viewerCaption.textContent = frame.querySelector('.cap').textContent;
+  photoViewer.classList.add('open');
+  photoViewer.setAttribute('aria-hidden','false');
+}
+function closePhoto(){
+  photoViewer.classList.remove('open');
+  photoViewer.setAttribute('aria-hidden','true');
+}
+frames.forEach((frame,index)=>{
+  frame.addEventListener('click',()=>showPhoto(index));
 });
+document.querySelector('.viewer-close').addEventListener('click',closePhoto);
+document.querySelector('.viewer-prev').addEventListener('click',()=>showPhoto(activePhoto-1));
+document.querySelector('.viewer-next').addEventListener('click',()=>showPhoto(activePhoto+1));
+photoViewer.addEventListener('click',(e)=>{if(e.target===photoViewer) closePhoto();});
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape') closePhoto();
+  if(!photoViewer.classList.contains('open')) return;
+  if(e.key==='ArrowLeft') showPhoto(activePhoto+1);
+  if(e.key==='ArrowRight') showPhoto(activePhoto-1);
+});
+
+/* محاولة تشغيل الموسيقى تلقائياً عند فتح الصفحة.
+   بعض المتصفحات تمنع الصوت قبل أول تفاعل من الزائر. */
+window.addEventListener('load',()=>{
+  startAudio();
+});
+document.addEventListener('pointerdown',()=>{
+  if(birthdayAudio.paused) startAudio();
+},{once:true});
 </script>
 </body>
 </html>
